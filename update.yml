@@ -1,11 +1,25 @@
 ---
-- name: Update SO hosts.
-  hosts: all
-  become: true
+- name: Atualizar e limpar pacotes
+  hosts: hosts_{{env}}
+  become: yes
   tasks:
-    - name: ensure system updated
-      ansible.builtin.yum:
+    - name: Verificar pacotes que serão atualizados
+      command: dnf check-update
+      register: atualizacoes_disponiveis
+      changed_when: false
+      failed_when: atualizacoes_disponiveis.rc != 0 and atualizacoes_disponiveis.rc != 100
+      tags: verificar_atualizacoes
+
+    - name: Exibir pacotes que seriam atualizados
+      debug:
+        var: atualizacoes_disponiveis.stdout_lines
+      when: atualizacoes_disponiveis.rc == 100
+      tags: verificar_atualizacoes
+
+    - name: Atualizar todos os pacotes
+      dnf:
         name: "*"
         state: latest
-        update_cache: true
 
+    - name: Remover pacotes órfãos
+      command: dnf autoremove -y
