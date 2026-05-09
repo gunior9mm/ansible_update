@@ -1,0 +1,21 @@
+---
+- name: Reiniciar ou desligar hosts Linux do inventory
+  hosts: "hosts_{{ env }}"
+  become: yes
+  tasks:
+    - name: Reiniciar sistema usando módulo reboot
+      when: action == "reboot"
+      ansible.builtin.reboot:
+        reboot_timeout: 600
+        pre_reboot_delay: 5
+        post_reboot_delay: 10
+        test_command: whoami
+      tags: reboot
+
+    - name: Executar shutdown de forma assíncrona (fire and forget)
+      when: action == "shutdown"
+      ansible.builtin.command: shutdown -h now
+      async: 1
+      poll: 0
+      tags: shutdown
+
