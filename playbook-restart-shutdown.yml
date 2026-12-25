@@ -4,7 +4,7 @@
   become: yes
   tasks:
     - name: Reiniciar sistema usando módulo reboot
-      when: action == "reboot"
+      when: tarefa == "reboot"
       ansible.builtin.reboot:
         reboot_timeout: 600
         pre_reboot_delay: 5
@@ -13,9 +13,8 @@
       tags: reboot
 
     - name: Executar shutdown de forma assíncrona (fire and forget)
-      when: action == "shutdown"
+      when: tarefa == "shutdown"
       ansible.builtin.command: shutdown -h now
       async: 1
       poll: 0
       tags: shutdown
-
