@@ -1,6 +1,6 @@
 ---
 - name: Update SO hosts.
-  hosts: all
+  hosts: "{{ env }}-servers"
   become: true
   tasks:
     - name: ensure system updated

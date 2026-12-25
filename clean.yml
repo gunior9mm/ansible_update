@@ -1,6 +1,6 @@
 ---
 - name: Clean dnf cache
-  hosts: all
+  hosts: "{{ env }}-servers"
   become: true
   tasks:
     - name: Clean dnf
